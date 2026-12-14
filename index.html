@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Data SIT Lampung | JSIT Wilayah Lampung</title>
+  <title>Portal Data SIT - JSIT Wilayah Lampung</title>
   <meta name="description" content="Sistem Informasi dan Direktori Sekolah Islam Terpadu (SIT) Wilayah Provinsi Lampung.">
 
   <!-- Google Fonts: Plus Jakarta Sans -->
@@ -14,7 +14,7 @@
   <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <!-- Tailwind CSS (CDN Play untuk GitHub Pages Static) -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -49,19 +49,18 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <style>
-    /* Custom Scrollbar & Animasi Halus */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
     .dark ::-webkit-scrollbar-thumb { background: #334155; }
     
     .glass-card {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
     .dark .glass-card {
-      background: rgba(30, 41, 59, 0.85);
+      background: rgba(30, 41, 59, 0.88);
     }
 
     @keyframes fadeIn {
@@ -83,18 +82,34 @@
 
   <!-- TOP NAVBAR -->
   <nav class="sticky top-0 z-40 glass-card border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <!-- Brand Logo -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[4rem] py-2 flex flex-wrap items-center justify-between gap-2">
+      
+      <!-- Brand Logo & Judul 1 Baris Sejajar -->
       <div class="flex items-center gap-3 cursor-pointer" onclick="resetToHome()">
-        <img src="https://lh3.googleusercontent.com/d/1F7e5q5JbS2RkKS5Wdn2jJLq0qTeUITPv" alt="Logo JSIT" class="h-10 w-auto object-contain rounded-lg bg-white p-0.5 shadow-sm">
-        <div>
-          <span class="font-extrabold text-base sm:text-lg tracking-tight text-jsit-600 dark:text-blue-400 block leading-none">PORTAL DATA SIT</span>
-          <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tracking-wider uppercase">JSIT Wilayah Lampung</span>
+        <img src="https://lh3.googleusercontent.com/d/1F7e5q5JbS2RkKS5Wdn2jJLq0qTeUITPv" alt="Logo JSIT" class="h-9 sm:h-10 w-auto object-contain rounded-lg bg-white p-0.5 shadow-sm shrink-0">
+        <div class="flex items-center flex-wrap gap-x-2">
+          <span class="font-extrabold text-sm sm:text-base lg:text-lg tracking-tight text-jsit-600 dark:text-blue-400 uppercase">
+            PORTAL DATA SIT - JSIT WILAYAH LAMPUNG
+          </span>
         </div>
       </div>
 
-      <!-- Right Controls: Dark Mode, Sync, Admin -->
-      <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Right Controls: Kalender & Jam Digital, Sync, Dark Mode, Admin -->
+      <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
+        
+        <!-- Kalender & Jam Digital Otomatis -->
+        <div class="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <div class="flex items-center gap-1.5">
+            <i class="fa-regular fa-calendar-days text-jsit-600 dark:text-blue-400"></i>
+            <span id="liveDate">Memuat tanggal...</span>
+          </div>
+          <span class="text-slate-300 dark:text-slate-600">|</span>
+          <div class="flex items-center gap-1.5 font-mono font-bold text-jsit-600 dark:text-blue-400">
+            <i class="fa-regular fa-clock"></i>
+            <span id="liveClock">00:00:00</span>
+          </div>
+        </div>
+
         <!-- Refresh Data Button -->
         <button onclick="forceRefreshData()" id="btnRefresh" title="Sinkronkan Data Terbaru" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
           <i class="fa-solid fa-arrows-rotate text-sm"></i>
@@ -113,7 +128,7 @@
 
         <!-- Admin Active Controls -->
         <div id="adminControls" class="hidden items-center gap-2">
-          <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
+          <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Admin
           </span>
           <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white dark:bg-rose-950/50 dark:text-rose-400 dark:hover:bg-rose-600 dark:hover:text-white transition">
@@ -121,6 +136,16 @@
           </button>
         </div>
       </div>
+
+      <!-- Bar Kalender & Jam Digital Khusus Mobile (Muncul di layar kecil) -->
+      <div class="flex md:hidden w-full items-center justify-center gap-2 pt-1.5 mt-1 border-t border-slate-200/60 dark:border-slate-800/60 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+        <i class="fa-regular fa-calendar-days text-jsit-600 dark:text-blue-400"></i>
+        <span id="liveDateMobile">Memuat tanggal...</span>
+        <span class="text-slate-300 dark:text-slate-600">•</span>
+        <i class="fa-regular fa-clock text-jsit-600 dark:text-blue-400"></i>
+        <span id="liveClockMobile" class="font-mono font-bold text-jsit-600 dark:text-blue-400">00:00:00</span>
+      </div>
+
     </div>
   </nav>
 
@@ -129,7 +154,6 @@
 
     <!-- HERO HEADER BANNER -->
     <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-jsit-700 via-jsit-600 to-blue-500 text-white shadow-xl shadow-jsit-600/15 mb-8">
-      <!-- Dekorasi Pattern Latar -->
       <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
       <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
 
@@ -168,36 +192,44 @@
       
       <!-- FILTER & SEARCH CARD -->
       <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
           
           <!-- Input Pencarian Cepat -->
           <div class="md:col-span-4">
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Cari Nama / No. Anggota</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Nama Sekolah / No. Anggota</label>
             <div class="relative">
-              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-              <input type="text" id="publicSearchInput" placeholder="Ketik nama sekolah..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500 transition">
+              <i class="fa-solid fa-school absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input type="text" id="publicSearchInput" placeholder="Opsional: ketik nama sekolah..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500 transition">
             </div>
           </div>
 
           <!-- Filter Kabupaten -->
-          <div class="md:col-span-4">
+          <div class="md:col-span-3">
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Kabupaten / Kota</label>
             <select id="pubKabupaten" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500 transition">
-              <option value="ALL">Semua Kabupaten / Kota</option>
+              <option value="ALL">Memuat Wilayah...</option>
             </select>
           </div>
 
           <!-- Filter Kecamatan -->
-          <div class="md:col-span-4">
+          <div class="md:col-span-3">
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Kecamatan</label>
             <select id="pubKecamatan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500 transition">
               <option value="ALL">Semua Kecamatan</option>
             </select>
           </div>
+
+          <!-- Tombol Cari di Samping Kecamatan -->
+          <div class="md:col-span-2">
+            <button id="btnCariPublik" onclick="triggerPublicSearch()" class="w-full py-2.5 px-4 rounded-xl bg-jsit-600 hover:bg-jsit-700 active:scale-[0.98] text-white font-bold text-sm shadow-md shadow-jsit-600/20 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Cari</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Filter Pill Jenjang & Mode Tampilan -->
-        <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <!-- Filter Pill Jenjang & Mode Tampilan (Tersembunyi sebelum klik Cari) -->
+        <div id="publicSubToolbar" class="hidden mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-1.5" id="jenjangPills">
             <button onclick="setPublicJenjang('ALL')" data-jenjang="ALL" class="jenjang-pill active px-3.5 py-1.5 rounded-full text-xs font-bold bg-jsit-600 text-white transition">Semua Jenjang</button>
             <button onclick="setPublicJenjang('TK')" data-jenjang="TK" class="jenjang-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">TKIT / PAUDIT</button>
@@ -208,7 +240,7 @@
 
           <div class="flex items-center gap-2 ml-auto">
             <span id="pubResultBadge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-blue-50 text-jsit-600 dark:bg-blue-950/60 dark:text-blue-400">
-              Memuat data...
+              0 Sekolah
             </span>
             <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
               <button onclick="switchPublicView('table')" id="btnViewTable" title="Tampilan Tabel" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 shadow-sm text-jsit-600 dark:text-blue-400 transition">
@@ -222,14 +254,25 @@
         </div>
       </div>
 
+      <!-- PANDUAN AWAL (Tampil sebelum user menekan tombol Cari) -->
+      <div id="initialPromptState" class="glass-card rounded-2xl p-10 text-center border border-dashed border-slate-300 dark:border-slate-700">
+        <div class="w-14 h-14 rounded-2xl bg-jsit-600/10 text-jsit-600 dark:text-blue-400 flex items-center justify-center mx-auto mb-3 text-xl">
+          <i class="fa-solid fa-map-pin"></i>
+        </div>
+        <h3 class="font-bold text-base mb-1">Pilih Wilayah & Klik Tombol Cari</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+          Silakan pilih <strong>Kabupaten / Kota</strong> dan <strong>Kecamatan</strong> pada kolom di atas, lalu tekan tombol <strong>Cari</strong> untuk menampilkan daftar sekolah SIT Lampung.
+        </p>
+      </div>
+
       <!-- LOADING SKELETON -->
-      <div id="loadingState" class="glass-card rounded-2xl p-12 text-center border border-slate-200/80 dark:border-slate-800">
+      <div id="loadingState" class="hidden glass-card rounded-2xl p-12 text-center border border-slate-200/80 dark:border-slate-800">
         <div class="inline-block w-10 h-10 border-4 border-jsit-600 border-t-transparent rounded-full animate-spin mb-3"></div>
         <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Menghubungkan ke database SIT Lampung...</p>
       </div>
 
       <!-- HASIL PENCARIAN: TAMPILAN TABEL -->
-      <div id="publicTableWrapper" class="hidden glass-card rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+      <div id="publicTableWrapper" class="hidden glass-card rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden animate-fade-in">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -251,7 +294,7 @@
       </div>
 
       <!-- HASIL PENCARIAN: TAMPILAN KARTU (GRID) -->
-      <div id="publicGridWrapper" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div id="publicGridWrapper" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 animate-fade-in">
         <!-- Diisi via JS -->
       </div>
 
@@ -262,7 +305,7 @@
         </div>
         <h3 class="font-bold text-base mb-1">Sekolah Tidak Ditemukan</h3>
         <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Coba ubah kata kunci pencarian atau pilih filter wilayah lainnya.</p>
-        <button onclick="resetPublicFilters()" class="px-4 py-2 rounded-xl text-xs font-bold bg-jsit-600 text-white hover:bg-jsit-700 transition">Reset Filter</button>
+        <button onclick="resetPublicFilters()" class="px-4 py-2 rounded-xl text-xs font-bold bg-jsit-600 text-white hover:bg-jsit-700 transition">Reset Pencarian</button>
       </div>
 
       <!-- PAGINATION CONTROLS -->
@@ -292,7 +335,6 @@
 
       <!-- TAB 1: DASHBOARD STATISTIK -->
       <div id="adminDashboardTab" class="space-y-6">
-        <!-- 5 Kartu Ringkasan Jenjang -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
           <div class="glass-card p-4 rounded-2xl border-l-4 border-jsit-600 shadow-sm">
             <div class="flex justify-between items-start">
@@ -345,9 +387,7 @@
           </div>
         </div>
 
-        <!-- Grafik & Persebaran Kabupaten -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Chart Visual -->
           <div class="lg:col-span-5 glass-card p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
             <h4 class="font-bold text-sm mb-4 flex items-center gap-2">
               <i class="fa-solid fa-chart-simple text-jsit-600 dark:text-blue-400"></i> Proporsi Jenjang Pendidikan
@@ -357,7 +397,6 @@
             </div>
           </div>
 
-          <!-- Grid Kabupaten/Kota -->
           <div class="lg:col-span-7 glass-card p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
             <div class="flex items-center justify-between mb-4">
               <h4 class="font-bold text-sm flex items-center gap-2">
@@ -374,7 +413,6 @@
 
       <!-- TAB 2: DAPOSIT WILAYAH -->
       <div id="adminDapoTab" class="hidden space-y-6">
-        <!-- Filter DapoSIT -->
         <div class="glass-card p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
@@ -405,7 +443,6 @@
             </div>
           </div>
 
-          <!-- Export Toolbar -->
           <div class="mt-4 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Terfilter:</span>
@@ -422,7 +459,6 @@
           </div>
         </div>
 
-        <!-- Tabel DapoSIT (Printable Area) -->
         <div id="printableArea" class="glass-card rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden">
           <div class="hidden print:block p-4 border-b text-center">
             <h2 class="text-lg font-bold">DATA DAPOSIT WILAYAH LAMPUNG</h2>
@@ -454,13 +490,11 @@
 
   <!-- FOOTER -->
   <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-6 mt-12 text-center text-xs text-slate-500 dark:text-slate-400">
-    <p class="font-semibold">© <span id="currentYear"></span> Portal Data SIT Lampung — JSIT Wilayah Lampung</p>
+    <p class="font-semibold">© <span id="currentYear"></span> Portal Data SIT - JSIT Wilayah Lampung</p>
     <p class="mt-1 text-[11px] opacity-75">Terintegrasi Real-time dengan Database Keanggotaan Wilayah</p>
   </footer>
 
-  <!-- ==========================================
-       MODAL LOGIN ADMIN
-  =========================================== -->
+  <!-- MODAL LOGIN ADMIN -->
   <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
       <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
@@ -494,12 +528,9 @@
     </div>
   </div>
 
-  <!-- ==========================================
-       MODAL DETAIL SEKOLAH
-  =========================================== -->
+  <!-- MODAL DETAIL SEKOLAH -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800">
-      <!-- Header Modal -->
       <div class="bg-gradient-to-r from-jsit-700 to-jsit-500 p-5 text-white flex items-start justify-between">
         <div>
           <span id="detJenjangBadge" class="inline-block px-2.5 py-0.5 rounded-md bg-white/20 text-[11px] font-bold uppercase tracking-wider mb-1.5">JENJANG</span>
@@ -511,7 +542,6 @@
         </button>
       </div>
 
-      <!-- Body Modal -->
       <div class="p-6 space-y-4 text-sm">
         <div class="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
           <div>
@@ -542,7 +572,6 @@
           </div>
         </div>
 
-        <!-- Action Buttons -->
         <div class="pt-2 flex items-center justify-end gap-2">
           <button onclick="copySchoolInfo()" id="btnCopyInfo" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5">
             <i class="fa-regular fa-copy"></i> Salin Profil
@@ -556,7 +585,7 @@
   </div>
 
   <!-- ==========================================
-       JAVASCRIPT LOGIC (VANILLA & SUPER FAST)
+       JAVASCRIPT LOGIC
   =========================================== -->
   <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbxiZdv-AOvKXeTcY1hhIN0coUUyZYEYIcdtISX6-EhI6FiSAjEWueJecEj_Jy14rNl3/exec";
@@ -571,13 +600,44 @@
     let filteredPublicData = [];
     let filteredDapoData = [];
     let selectedJenjang = "ALL";
-    let currentViewMode = "table"; // 'table' | 'grid'
+    let currentViewMode = "table";
     let currentPage = 1;
     const rowsPerPage = 12;
     let activeDetailItem = null;
     let chartInstance = null;
+    let hasSearchedPublic = false; // Flag agar data tersembunyi sebelum klik Cari
 
-    // 1. INISIALISASI TEMA (LIGHT / DARK MODE)
+    // 0. JAM & KALENDER DIGITAL OTOMATIS
+    function updateDateTime() {
+      const now = new Date();
+      const hariArr = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const bulanArr = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+      const hari = hariArr[now.getDay()];
+      const tanggal = String(now.getDate()).padStart(2, '0');
+      const bulan = bulanArr[now.getMonth()];
+      const tahun = now.getFullYear();
+
+      const jam = String(now.getHours()).padStart(2, '0');
+      const menit = String(now.getMinutes()).padStart(2, '0');
+      const detik = String(now.getSeconds()).padStart(2, '0');
+
+      const dateStr = `${hari}, ${tanggal} ${bulan} ${tahun}`;
+      const timeStr = `${jam}:${menit}:${detik}`;
+
+      const elDate = document.getElementById('liveDate');
+      const elClock = document.getElementById('liveClock');
+      const elDateMob = document.getElementById('liveDateMobile');
+      const elClockMob = document.getElementById('liveClockMobile');
+
+      if (elDate) elDate.textContent = dateStr;
+      if (elClock) elClock.textContent = timeStr;
+      if (elDateMob) elDateMob.textContent = dateStr;
+      if (elClockMob) elClockMob.textContent = timeStr;
+    }
+    setInterval(updateDateTime, 1000);
+
+    // 1. INISIALISASI TEMA
     function initTheme() {
       const savedTheme = localStorage.getItem('theme');
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -599,9 +659,8 @@
       if (chartInstance) renderAdminDashboard();
     }
 
-    // 2. LOAD DATA DENGAN CACHE INSTAN
+    // 2. LOAD DATA (BACKGROUND SILENT LOAD AGAR TETAP TERSEMBUNYI SEBELUM CARI)
     async function loadPortalData(force = false) {
-      const loadingEl = document.getElementById('loadingState');
       const refreshIcon = document.querySelector('#btnRefresh i');
       refreshIcon.classList.add('fa-spin');
 
@@ -616,10 +675,6 @@
           }
         }
 
-        loadingEl.classList.remove('hidden');
-        document.getElementById('publicTableWrapper').classList.add('hidden');
-        document.getElementById('publicGridWrapper').classList.add('hidden');
-
         const response = await fetch(GAS_URL, { redirect: "follow" });
         if (!response.ok) throw new Error("Gagal mengambil data API");
         const data = await response.json();
@@ -629,11 +684,7 @@
         onDataReady();
       } catch (error) {
         console.error(error);
-        loadingEl.innerHTML = `
-          <div class="text-rose-500 text-2xl mb-2"><i class="fa-solid fa-triangle-exclamation"></i></div>
-          <p class="font-bold text-sm">Gagal memuat data dari server.</p>
-          <button onclick="loadPortalData(true)" class="mt-3 px-4 py-1.5 rounded-xl bg-jsit-600 text-white text-xs font-bold">Coba Lagi</button>
-        `;
+        document.getElementById('pubKabupaten').innerHTML = '<option value="ALL">Gagal memuat wilayah</option>';
       } finally {
         refreshIcon.classList.remove('fa-spin');
       }
@@ -645,15 +696,16 @@
     }
 
     function onDataReady() {
-      document.getElementById('loadingState').classList.add('hidden');
-      
-      // Update Hero Counters
       const kabSet = new Set(allData.map(d => (d.kabupaten || '').trim()).filter(Boolean));
       document.getElementById('heroTotalSekolah').textContent = allData.length;
       document.getElementById('heroTotalKab').textContent = kabSet.size;
 
       populateWilayahDropdowns();
-      applyPublicFilters();
+
+      // Jika user sudah klik Cari sebelumnya, perbarui hasil pencariannya
+      if (hasSearchedPublic) {
+        applyPublicFilters();
+      }
       
       if (!document.getElementById('adminSection').classList.contains('hidden')) {
         renderAdminDashboard();
@@ -700,7 +752,6 @@
       document.getElementById(kecId).innerHTML = html;
     }
 
-    // Helper Deteksi Kategori Jenjang
     function detectJenjangCategory(item) {
       const str = ((item.jenjang || '') + ' ' + (item.namaSekolah || '')).toUpperCase();
       if (str.includes('TK') || str.includes('PAUD') || str.includes('RA ') || str.includes('KB ')) return 'TK';
@@ -719,7 +770,26 @@
       return 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
     }
 
-    // 4. FILTER & RENDER PUBLIK
+    // 4. TRIGGER & FILTER PENCARIAN PUBLIK (Hanya tampil setelah klik tombol Cari)
+    function triggerPublicSearch() {
+      hasSearchedPublic = true;
+      document.getElementById('initialPromptState').classList.add('hidden');
+      
+      const subToolbar = document.getElementById('publicSubToolbar');
+      subToolbar.classList.remove('hidden');
+      subToolbar.classList.add('flex');
+
+      if (allData.length === 0) {
+        document.getElementById('loadingState').classList.remove('hidden');
+        loadPortalData(true).then(() => {
+          document.getElementById('loadingState').classList.add('hidden');
+          applyPublicFilters();
+        });
+      } else {
+        applyPublicFilters();
+      }
+    }
+
     function setPublicJenjang(jenjang) {
       selectedJenjang = jenjang;
       document.querySelectorAll('.jenjang-pill').forEach(btn => {
@@ -729,10 +799,12 @@
           btn.className = 'jenjang-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
         }
       });
-      applyPublicFilters();
+      if (hasSearchedPublic) applyPublicFilters();
     }
 
     function applyPublicFilters() {
+      if (!hasSearchedPublic) return;
+
       const keyword = document.getElementById('publicSearchInput').value.toLowerCase().trim();
       const kab = document.getElementById('pubKabupaten').value;
       const kec = document.getElementById('pubKecamatan').value;
@@ -754,10 +826,20 @@
     }
 
     function resetPublicFilters() {
+      hasSearchedPublic = false;
       document.getElementById('publicSearchInput').value = '';
       document.getElementById('pubKabupaten').value = 'ALL';
       updateKecamatanOptions('pubKabupaten', 'pubKecamatan');
-      setPublicJenjang('ALL');
+      selectedJenjang = 'ALL';
+      
+      // Sembunyikan hasil & kembalikan ke panduan awal
+      document.getElementById('publicSubToolbar').classList.add('hidden');
+      document.getElementById('publicSubToolbar').classList.remove('flex');
+      document.getElementById('publicTableWrapper').classList.add('hidden');
+      document.getElementById('publicGridWrapper').classList.add('hidden');
+      document.getElementById('publicPagination').classList.add('hidden');
+      document.getElementById('emptyState').classList.add('hidden');
+      document.getElementById('initialPromptState').classList.remove('hidden');
     }
 
     function switchPublicView(mode) {
@@ -969,7 +1051,6 @@
         this.reset();
         closeModal('loginModal');
 
-        // Switch UI ke Mode Admin
         document.getElementById('btnAdminLogin').classList.add('hidden');
         document.getElementById('adminControls').classList.remove('hidden');
         document.getElementById('adminControls').classList.add('flex');
@@ -1042,7 +1123,6 @@
       document.getElementById('statSMP').textContent = smp;
       document.getElementById('statSMA').textContent = sma;
 
-      // Render Breakdown Kabupaten
       const grid = document.getElementById('kabupatenBreakdownGrid');
       const maxVal = Math.max(...Object.values(kabCounts), 1);
 
@@ -1062,7 +1142,6 @@
         `;
       }).join('');
 
-      // Render Chart.js
       const ctx = document.getElementById('jenjangChart');
       if (chartInstance) chartInstance.destroy();
       const isDark = document.documentElement.classList.contains('dark');
@@ -1200,22 +1279,27 @@
       el.classList.remove('flex');
     }
 
-    // Tutup modal saat klik area luar
     window.addEventListener('click', (e) => {
       if (e.target.id === 'loginModal') closeModal('loginModal');
       if (e.target.id === 'detailModal') closeModal('detailModal');
     });
 
-    // Event Listeners Filter Publik
-    document.getElementById('publicSearchInput').addEventListener('input', applyPublicFilters);
+    // Jalankan pencarian saat menekan Enter di input nama sekolah
+    document.getElementById('publicSearchInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        triggerPublicSearch();
+      }
+    });
+
+    // Update daftar kecamatan saat kabupaten diubah (tanpa langsung membuka tabel)
     document.getElementById('pubKabupaten').addEventListener('change', () => {
       updateKecamatanOptions('pubKabupaten', 'pubKecamatan');
-      applyPublicFilters();
     });
-    document.getElementById('pubKecamatan').addEventListener('change', applyPublicFilters);
 
     // Boot App
     document.getElementById('currentYear').textContent = new Date().getFullYear();
+    updateDateTime();
     initTheme();
     loadPortalData();
   </script>
