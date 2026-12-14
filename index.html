@@ -71,7 +71,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col pb-16 lg:pb-0">
 
-  <!-- TOP UTILITY BAR (Hari, Tanggal, Jam Digital & Kontrol Sistem) -->
+  <!-- TOP UTILITY BAR -->
   <div class="bg-slate-100/90 dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 text-xs transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">
       
@@ -91,34 +91,29 @@
 
       <!-- Grup Tombol Aksi: Instal, Sinkron, Dark/Light Mode, Admin -->
       <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
-        <!-- Instal App PWA -->
         <button id="btnInstallApp" onclick="installPWA()" title="Instal Aplikasi di Perangkat" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition">
           <i class="fa-solid fa-download"></i>
           <span>Instal</span>
         </button>
 
-        <!-- Sinkronkan Data -->
         <button onclick="forceRefreshData()" id="btnRefresh" title="Sinkronkan Data Terbaru" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:border-jsit-500 transition">
           <i class="fa-solid fa-arrows-rotate text-jsit-600 dark:text-blue-400"></i>
           <span class="hidden sm:inline">Sinkron</span>
         </button>
 
-        <!-- Toggle Dark / Light Mode -->
         <button onclick="toggleTheme()" id="themeToggle" title="Ganti Mode Terang / Gelap" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:border-jsit-500 transition">
           <i id="themeIcon" class="fa-solid fa-moon text-jsit-600 dark:text-amber-400"></i>
           <span id="themeLabel" class="hidden sm:inline">Gelap</span>
         </button>
 
-        <!-- Tombol Login Admin -->
         <button id="btnAdminLogin" onclick="openModal('loginModal')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-bold bg-jsit-600 text-white hover:bg-jsit-700 shadow-sm transition">
           <i class="fa-solid fa-user-shield"></i>
           <span>Admin</span>
         </button>
 
-        <!-- Status & Tombol Keluar Admin (Saat Login) -->
         <div id="adminControls" class="hidden items-center gap-1.5">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-300/60 dark:border-amber-800">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Mode Admin
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Sesi Aman
           </span>
           <button onclick="logoutAdmin()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-600 text-white hover:bg-rose-700 transition">
             <i class="fa-solid fa-right-from-bracket"></i>
@@ -130,7 +125,7 @@
     </div>
   </div>
 
-  <!-- MAIN NAVBAR (Logo Besar & Judul Bertingkat Seimbang + Navigasi Menu) -->
+  <!-- MAIN NAVBAR -->
   <nav class="sticky top-0 z-40 glass-card border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
       
@@ -207,7 +202,6 @@
           </p>
         </div>
 
-        <!-- Ringkasan Cepat di Hero -->
         <div class="grid grid-cols-2 gap-3 w-full md:w-auto shrink-0">
           <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-center min-w-[125px]">
             <div class="text-2xl sm:text-3xl font-extrabold" id="heroTotalSekolah">-</div>
@@ -225,12 +219,8 @@
          MENU PUBLIK 1: DIREKTORI & PENCARIAN
     =========================================== -->
     <div id="menu-direktori" class="public-menu-view space-y-6 animate-fade-in">
-      
-      <!-- FILTER & SEARCH CARD -->
       <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-          
-          <!-- Input Pencarian Cepat -->
           <div class="md:col-span-4">
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Nama Sekolah / No. Anggota</label>
             <div class="relative">
@@ -239,7 +229,6 @@
             </div>
           </div>
 
-          <!-- Filter Kabupaten -->
           <div class="md:col-span-3">
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Kabupaten / Kota</label>
             <select id="pubKabupaten" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500 transition">
@@ -247,7 +236,6 @@
             </select>
           </div>
 
-          <!-- Filter Kecamatan -->
           <div class="md:col-span-3">
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Kecamatan</label>
             <select id="pubKecamatan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500 transition">
@@ -255,7 +243,6 @@
             </select>
           </div>
 
-          <!-- Tombol Cari di Samping Kecamatan -->
           <div class="md:col-span-2">
             <button id="btnCariPublik" onclick="triggerPublicSearch()" class="w-full py-2.5 px-4 rounded-xl bg-jsit-600 hover:bg-jsit-700 active:scale-[0.98] text-white font-bold text-sm shadow-md shadow-jsit-600/20 transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-magnifying-glass"></i>
@@ -264,7 +251,6 @@
           </div>
         </div>
 
-        <!-- Bar Bantuan Cepat: Deteksi Lokasi GPS Terdekat Lampung & Share Link -->
         <div class="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-2 text-xs">
           <button onclick="detectNearbyLocation()" id="btnDetectGPS" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-jsit-600 dark:text-blue-400 font-bold hover:bg-jsit-600 hover:text-white transition">
             <i class="fa-solid fa-location-crosshairs"></i>
@@ -277,7 +263,6 @@
           </button>
         </div>
 
-        <!-- Filter Pill Jenjang & Mode Tampilan (Tersembunyi sebelum klik Cari) -->
         <div id="publicSubToolbar" class="hidden mt-4 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-1.5" id="jenjangPills">
             <button onclick="setPublicJenjang('ALL')" data-jenjang="ALL" class="jenjang-pill active px-3.5 py-1.5 rounded-full text-xs font-bold bg-jsit-600 text-white transition">Semua Jenjang</button>
@@ -303,7 +288,6 @@
         </div>
       </div>
 
-      <!-- PANDUAN AWAL (Tampil sebelum user menekan tombol Cari) -->
       <div id="initialPromptState" class="glass-card rounded-2xl p-10 text-center border border-dashed border-slate-300 dark:border-slate-700">
         <div class="w-14 h-14 rounded-2xl bg-jsit-600/10 text-jsit-600 dark:text-blue-400 flex items-center justify-center mx-auto mb-3 text-xl">
           <i class="fa-solid fa-map-pin"></i>
@@ -314,13 +298,11 @@
         </p>
       </div>
 
-      <!-- LOADING SKELETON -->
       <div id="loadingState" class="hidden glass-card rounded-2xl p-12 text-center border border-slate-200/80 dark:border-slate-800">
         <div class="inline-block w-10 h-10 border-4 border-jsit-600 border-t-transparent rounded-full animate-spin mb-3"></div>
         <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Menghubungkan ke database SIT Lampung...</p>
       </div>
 
-      <!-- HASIL PENCARIAN: TAMPILAN TABEL -->
       <div id="publicTableWrapper" class="hidden glass-card rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden animate-fade-in">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -340,10 +322,8 @@
         </div>
       </div>
 
-      <!-- HASIL PENCARIAN: TAMPILAN KARTU (GRID) -->
       <div id="publicGridWrapper" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 animate-fade-in"></div>
 
-      <!-- EMPTY STATE -->
       <div id="emptyState" class="hidden glass-card rounded-2xl p-10 text-center border border-slate-200/80 dark:border-slate-800">
         <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400 text-xl">
           <i class="fa-solid fa-school-circle-xmark"></i>
@@ -353,13 +333,11 @@
         <button onclick="resetPublicFilters()" class="px-4 py-2 rounded-xl text-xs font-bold bg-jsit-600 text-white hover:bg-jsit-700 transition">Reset Pencarian</button>
       </div>
 
-      <!-- PAGINATION CONTROLS -->
       <div id="publicPagination" class="hidden flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
         <p id="paginationInfo" class="text-xs font-medium text-slate-500 dark:text-slate-400"></p>
         <div id="paginationButtons" class="flex items-center gap-1.5"></div>
       </div>
 
-      <!-- REKOMENDASI SEKOLAH BEBERAPA KECAMATAN TERDEKAT DI LAMPUNG -->
       <div id="nearbyRecommendationBox" class="hidden glass-card rounded-2xl p-5 sm:p-6 border border-blue-200/80 dark:border-blue-900/60 bg-gradient-to-br from-blue-50/60 to-white dark:from-slate-900 dark:to-slate-900/80 shadow-sm animate-fade-in">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
@@ -377,10 +355,8 @@
             0 Pilihan Sekitar
           </span>
         </div>
-
         <div id="nearbyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
-
     </div>
 
     <!-- ==========================================
@@ -422,7 +398,6 @@
     =========================================== -->
     <div id="menu-layanan" class="public-menu-view hidden space-y-6 animate-fade-in">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
         <div class="glass-card rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950 text-jsit-600 dark:text-blue-400 flex items-center justify-center text-xl mb-4">
@@ -467,12 +442,11 @@
             Lihat Sebaran Wilayah
           </button>
         </div>
-
       </div>
     </div>
 
     <!-- ==========================================
-         MODE ADMIN EKSKLUSIF (TERPISAH JELAS DARI PORTAL UMUM)
+         MODE ADMIN EKSKLUSIF (5 FITUR STRATEGIS PENGURUS WILAYAH)
     =========================================== -->
     <div id="adminSection" class="hidden space-y-6 animate-fade-in">
       
@@ -482,35 +456,43 @@
           <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[11px] font-bold mb-2">
               <i class="fa-solid fa-shield-halved"></i>
-              <span>HAK AKSES PENGURUS WILAYAH (ADMINISTRATOR)</span>
+              <span>WORKSPACE TERPROTEKSI • PENGURUS WILAYAH JSIT LAMPUNG</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-extrabold">Pusat Kendali Data & Eksekutif DapoSIT</h2>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Pusat Kendali Strategis & DapoSIT Wilayah</h2>
             <p class="text-xs text-slate-300 mt-1 max-w-2xl">
-              Fitur khusus Pengurus Wilayah: Audit Kelengkapan Profil Digital Sekolah, Rekapitulasi DapoSIT Lengkap, Ekspor Database Excel (CSV), Cetak Laporan Resmi Berkop Surat, dan Tautan Spreadsheet Usulan Koreksi.
+              Dashboard Eksekutif, Audit Kelengkapan Profil Digital, Matriks Jenjang & Blank-Spot Wilayah, Generator Broadcast WhatsApp, serta Cetak Laporan Resmi Berkop Surat.
             </p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
             <a href="https://docs.google.com/spreadsheets/d/1rOYZi4FViUf2QfyysuXIBDyQoVVVrCmEEhxoPw2cPv4/edit" target="_blank" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-2">
-              <i class="fa-solid fa-table"></i> Buka Master Spreadsheet
+              <i class="fa-solid fa-table"></i> Master Spreadsheet
             </a>
           </div>
         </div>
       </div>
 
-      <!-- Navigasi Tab Khusus Admin -->
-      <div class="flex flex-wrap items-center justify-between gap-3 glass-card p-2 rounded-2xl border border-slate-200/80 dark:border-slate-800">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
-          <button onclick="switchAdminTab('dashboard')" id="tabBtnDashboard" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-jsit-600 text-white shadow-sm transition flex items-center justify-center gap-2">
+      <!-- Navigasi 5 Tab Khusus Admin -->
+      <div class="glass-card p-2 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+          <button onclick="switchAdminTab('dashboard')" id="tabBtnDashboard" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-jsit-600 text-white shadow-sm transition flex items-center justify-center gap-1.5">
             <i class="fa-solid fa-chart-pie"></i>
-            <span>1. Ringkasan Eksekutif</span>
+            <span>1. Ringkasan</span>
           </button>
-          <button onclick="switchAdminTab('audit')" id="tabBtnAudit" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center gap-2">
+          <button onclick="switchAdminTab('matriks')" id="tabBtnMatriks" class="px-3 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>2. Matriks & Blank-Spot</span>
+          </button>
+          <button onclick="switchAdminTab('audit')" id="tabBtnAudit" class="px-3 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center gap-1.5">
             <i class="fa-solid fa-heart-pulse"></i>
-            <span>2. Audit Kelengkapan Data</span>
+            <span>3. Audit Data</span>
           </button>
-          <button onclick="switchAdminTab('dapo')" id="tabBtnDapo" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center gap-2">
+          <button onclick="switchAdminTab('broadcast')" id="tabBtnBroadcast" class="px-3 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>4. Broadcast WA</span>
+          </button>
+          <button onclick="switchAdminTab('dapo')" id="tabBtnDapo" class="col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center gap-1.5">
             <i class="fa-solid fa-file-export"></i>
-            <span>3. DapoSIT & Laporan Resmi</span>
+            <span>5. DapoSIT & Cetak</span>
           </button>
         </div>
       </div>
@@ -562,12 +544,53 @@
         </div>
       </div>
 
-      <!-- TAB ADMIN 2: AUDIT KELENGKAPAN DATA (EKSKLUSIF ADMIN) -->
+      <!-- TAB ADMIN 2: MATRIKS PIPELINE JENJANG & DETEKSI BLANK-SPOT WILAYAH (BARU) -->
+      <div id="adminMatriksTab" class="hidden space-y-6">
+        <div class="glass-card p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+          <div>
+            <h3 class="font-extrabold text-base text-slate-800 dark:text-slate-100">Matriks Pipeline Jenjang Pendidikan per Kabupaten/Kota</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Memantau kesinambungan jenjang siswa (TKIT → SDIT → SMPIT → SMAIT) di setiap daerah untuk pemetaan pengembangan satuan pendidikan baru.</p>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800 font-extrabold uppercase text-[11px] text-slate-600 dark:text-slate-300">
+                  <th class="py-3 px-4">Kabupaten / Kota</th>
+                  <th class="py-3 px-3 text-center text-amber-600 dark:text-amber-400">TKIT</th>
+                  <th class="py-3 px-3 text-center text-emerald-600 dark:text-emerald-400">SDIT</th>
+                  <th class="py-3 px-3 text-center text-cyan-600 dark:text-cyan-400">SMPIT</th>
+                  <th class="py-3 px-3 text-center text-purple-600 dark:text-purple-400">SMAIT</th>
+                  <th class="py-3 px-3 text-center">Total</th>
+                  <th class="py-3 px-4">Rekomendasi Strategis</th>
+                </tr>
+              </thead>
+              <tbody id="matriksJenjangBody" class="divide-y divide-slate-200/70 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Deteksi Kecamatan Blank-Spot -->
+        <div class="glass-card p-6 rounded-2xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/40 dark:bg-slate-900 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h4 class="font-extrabold text-sm text-amber-800 dark:text-amber-300 flex items-center gap-2">
+                <i class="fa-solid fa-compass-drafting"></i> Pemetaan Kecamatan Strategis Belum Terjangkau (Blank-Spot)
+              </h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Daftar kecamatan utama di Provinsi Lampung yang belum memiliki sekolah anggota JSIT terdaftar.</p>
+            </div>
+            <span id="blankSpotCount" class="px-3 py-1 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">0 Kecamatan</span>
+          </div>
+          <div id="blankSpotGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB ADMIN 3: AUDIT KELENGKAPAN DATA -->
       <div id="adminAuditTab" class="hidden space-y-6">
         <div class="glass-card p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
           <div>
             <h3 class="font-extrabold text-base text-slate-800 dark:text-slate-100">Audit Kesehatan & Kelengkapan Profil Digital Sekolah</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Fitur khusus Admin untuk memantau sekolah yang belum melengkapi Nomor Keanggotaan, Website, atau Sosial Media untuk bahan pembinaan Bidang Humas & IT.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Pantau sekolah yang belum melengkapi Nomor Keanggotaan, Website, atau Sosial Media untuk bahan pembinaan Bidang Humas & IT.</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -605,7 +628,6 @@
             </div>
           </div>
 
-          <!-- Daftar Sekolah dengan Data Belum Lengkap -->
           <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <h4 class="font-bold text-sm text-rose-600 dark:text-rose-400">
@@ -634,7 +656,50 @@
         </div>
       </div>
 
-      <!-- TAB ADMIN 3: DAPOSIT WILAYAH & LAPORAN RESMI -->
+      <!-- TAB ADMIN 4: GENERATOR BROADCAST WHATSAPP PEMBINAAN (BARU) -->
+      <div id="adminBroadcastTab" class="hidden space-y-6">
+        <div class="glass-card p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <h3 class="font-extrabold text-base text-slate-800 dark:text-slate-100">Generator Pesan Resmi WhatsApp</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Buat draf pengumuman otomatis berdasarkan data real-time wilayah untuk dibagikan ke Grup Korwil atau Kepala Sekolah.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1.5">Pilih Template Pesan</label>
+              <select id="waTemplateType" onchange="generateWABroadcast()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                <option value="REKAP_WILAYAH">1. Laporan Rekap Data Wilayah ke Korwil</option>
+                <option value="HIMBAUAN_DATA">2. Himbauan Pembaruan Profil Digital & Website</option>
+                <option value="SOSIALISASI_PORTAL">3. Sosialisasi Link Pencarian Publik Daerah</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1.5">Target Kabupaten / Kota</label>
+              <select id="waTargetKab" onchange="generateWABroadcast()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                <option value="ALL">Seluruh Provinsi Lampung</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1.5">Pratinjau Pesan (Dapat Diedit Langsung)</label>
+              <textarea id="waPreviewText" rows="9" class="w-full p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs leading-relaxed font-sans focus:outline-none focus:ring-2 focus:ring-jsit-500"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              <button onclick="copyWABroadcast()" id="btnCopyWA" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition flex items-center gap-1.5">
+                <i class="fa-regular fa-copy"></i> Salin Teks Pesan
+              </button>
+              <button onclick="sendDirectWA()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                <i class="fa-brands fa-whatsapp"></i> Kirim via WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB ADMIN 5: DAPOSIT WILAYAH & LAPORAN RESMI -->
       <div id="adminDapoTab" class="hidden space-y-6">
         <div class="glass-card p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -736,7 +801,7 @@
     <p class="mt-1 text-[11px] opacity-75">Terintegrasi Real-time dengan Database Keanggotaan Wilayah</p>
   </footer>
 
-  <!-- MODAL LOGIN ADMIN -->
+  <!-- MODAL LOGIN ADMIN (TERLINDUNGI & ANTI BRUTE-FORCE) -->
   <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
       <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
@@ -745,26 +810,31 @@
 
       <div class="text-center mb-5">
         <div class="w-12 h-12 rounded-2xl bg-jsit-600/10 text-jsit-600 dark:text-blue-400 flex items-center justify-center mx-auto mb-3 text-xl">
-          <i class="fa-solid fa-user-shield"></i>
+          <i class="fa-solid fa-shield-halved"></i>
         </div>
-        <h3 class="font-extrabold text-lg">Login Pengurus Wilayah</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400">Masuk ke Workspace Eksklusif Admin JSIT Lampung</p>
+        <h3 class="font-extrabold text-lg">Otentikasi Pengurus Wilayah</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Akses terenkripsi PBKDF2-SHA512 & Rate-Limited</p>
       </div>
 
-      <form id="formLogin" class="space-y-4">
+      <form id="formLogin" autocomplete="off" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Username</label>
-          <input type="text" id="adminUser" required placeholder="Masukkan username" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500">
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">ID Pengurus</label>
+          <input type="text" id="adminUser" required autocomplete="off" spellcheck="false" placeholder="Masukkan ID pengurus" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Password</label>
-          <input type="password" id="adminPass" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500">
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Kata Sandi</label>
+          <div class="relative">
+            <input type="password" id="adminPass" required autocomplete="new-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500">
+            <button type="button" onclick="togglePassVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+              <i id="eyePassIcon" class="fa-regular fa-eye"></i>
+            </button>
+          </div>
         </div>
         <div id="loginError" class="hidden p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 text-xs font-semibold text-center">
-          Username atau Password tidak valid!
+          Kredensial tidak valid!
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-jsit-600 hover:bg-jsit-700 text-white font-bold text-sm shadow-lg shadow-jsit-600/20 transition">
-          Masuk ke Workspace Admin
+        <button type="submit" id="btnSubmitLogin" class="w-full py-2.5 rounded-xl bg-jsit-600 hover:bg-jsit-700 text-white font-bold text-sm shadow-lg shadow-jsit-600/20 transition">
+          Verifikasi & Masuk
         </button>
       </form>
     </div>
@@ -867,16 +937,13 @@
   </div>
 
   <!-- ==========================================
-       JAVASCRIPT LOGIC (FULL POWER ENGINE)
+       JAVASCRIPT LOGIC (HARDENED SECURITY & ADMIN SUITE)
   =========================================== -->
   <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbxiZdv-AOvKXeTcY1hhIN0coUUyZYEYIcdtISX6-EhI6FiSAjEWueJecEj_Jy14rNl3/exec";
     const CACHE_KEY = "sit_lampung_data_v3";
 
-    const USER_HASH = "9f0790de19c96b2596498c0bc1aa97be8364a8d66a656a558aae5ec45bb41867";
-    const PASS_HASH = "01a92f60fcc60dea3c642987cf688c70b358e2c3067e5b9dfbdad5b46d91292f";
-
-    // KOORDINAT GEOGRAFIS WILAYAH & KECAMATAN DI LAMPUNG (Untuk Perhitungan Jarak Terdekat Haversine)
+    // KOORDINAT GEOGRAFIS WILAYAH & KECAMATAN DI LAMPUNG
     const KOORDINAT_WILAYAH_LAMPUNG = [
       { kab: "Bandar Lampung", kec: "Rajabasa", lat: -5.3675, lng: 105.2428 },
       { kab: "Bandar Lampung", kec: "Kemiling", lat: -5.3941, lng: 105.2072 },
@@ -922,7 +989,6 @@
       { kab: "Pesisir Barat", kec: "Pesisir Tengah", lat: -5.1925, lng: 103.9352 }
     ];
 
-    // MATRIKS KEDEKATAN KECAMATAN DI LAMPUNG
     const KECAMATAN_TERDEKAT = {
       "Kemiling": ["Langkapura", "Rajabasa", "Tanjung Karang Barat"],
       "Langkapura": ["Kemiling", "Tanjung Karang Barat", "Kedaton", "Rajabasa"],
@@ -1020,7 +1086,7 @@
       deferredPrompt = null;
     }
 
-    // 1. JAM & KALENDER DIGITAL OTOMATIS
+    // 1. JAM & KALENDER DIGITAL
     function updateDateTime() {
       const now = new Date();
       const hariArr = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -1140,7 +1206,9 @@
       if (!document.getElementById('menu-statistik').classList.contains('hidden')) renderPublicStatistics();
       if (!document.getElementById('adminSection').classList.contains('hidden')) {
         renderAdminDashboard();
+        renderMatriksAndBlankSpot();
         renderAuditData();
+        generateWABroadcast();
         filterDapoData();
       }
     }
@@ -1207,6 +1275,8 @@
       if (sortedKab.includes(currentPubKab)) document.getElementById('pubKabupaten').value = currentPubKab;
 
       document.getElementById('dapoKabupaten').innerHTML = optionsHtml;
+      document.getElementById('waTargetKab').innerHTML = '<option value="ALL">Seluruh Provinsi Lampung</option>' + 
+        sortedKab.map(kab => `<option value="${kab}">${kab}</option>`).join('');
 
       updateKecamatanOptions('pubKabupaten', 'pubKecamatan');
       updateKecamatanOptions('dapoKabupaten', 'dapoKecamatan');
@@ -1245,9 +1315,9 @@
       return 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
     }
 
-    // 7. DETEKSI LOKASI GPS -> SELALU MENCARI BEBERAPA KECAMATAN TERDEKAT DI LAMPUNG (HAVERSINE)
+    // 7. DETEKSI LOKASI GPS TERDEKAT DI LAMPUNG
     function haversineDistance(lat1, lon1, lat2, lon2) {
-      const R = 6371; // Radius bumi dalam km
+      const R = 6371;
       const dLat = (lat2 - lat1) * Math.PI / 180;
       const dLon = (lon2 - lon1) * Math.PI / 180;
       const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
@@ -1267,17 +1337,14 @@
           const userLat = pos.coords.latitude;
           const userLng = pos.coords.longitude;
 
-          // Urutkan titik kecamatan di Lampung berdasarkan jarak terdekat dari posisi pencari
           const sortedWilayah = KOORDINAT_WILAYAH_LAMPUNG
             .map(w => ({ ...w, dist: haversineDistance(userLat, userLng, w.lat, w.lng) }))
             .sort((a, b) => a.dist - b.dist);
 
-          // Ambil 4 kecamatan terdekat di Lampung
           const nearestDistricts = sortedWilayah.slice(0, 4);
           const primaryNearest = nearestDistricts[0];
           const nearestKecNames = nearestDistricts.map(d => d.kec);
 
-          // Set dropdown ke wilayah terdekat utama
           const kabSelect = document.getElementById('pubKabupaten');
           const hasKab = Array.from(kabSelect.options).some(o => o.value === primaryNearest.kab);
           if (hasKab) {
@@ -1289,8 +1356,6 @@
           }
 
           triggerPublicSearch();
-
-          // Tampilkan juga rekomendasi khusus dari 4 kecamatan terdekat tersebut
           renderGPSNearestLampungBox(nearestDistricts);
 
           btn.innerHTML = `<i class="fa-solid fa-location-dot text-emerald-500"></i> <span>Terdekat: Kec. ${nearestKecNames.slice(0, 3).join(', ')} (Lampung)</span>`;
@@ -1309,7 +1374,6 @@
       const kecList = nearestDistricts.map(d => d.kec);
 
       const matchedSchools = allData.filter(item => kecList.includes((item.kecamatan || '').trim()));
-      // Urutkan berdasarkan urutan kecamatan terdekat
       matchedSchools.sort((a, b) => kecList.indexOf(a.kecamatan.trim()) - kecList.indexOf(b.kecamatan.trim()));
 
       if (matchedSchools.length === 0) return;
@@ -1343,7 +1407,7 @@
       }).join('');
     }
 
-    // 8. PENCARIAN PUBLIK & REKOMENDASI KECAMATAN TERDEKAT
+    // 8. PENCARIAN PUBLIK
     function triggerPublicSearch() {
       hasSearchedPublic = true;
       document.getElementById('initialPromptState').classList.add('hidden');
@@ -1744,62 +1808,159 @@
       });
     }
 
-    // 11. AUTHENTICATION & PEMISAHAN MODE ADMIN VS UMUM
-    async function sha256(str) {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    document.getElementById('formLogin').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const u = document.getElementById('adminUser').value.trim();
-      const p = document.getElementById('adminPass').value.trim();
-
-      const [uHash, pHash] = await Promise.all([sha256(u), sha256(p)]);
-      if (uHash === USER_HASH && pHash === PASS_HASH) {
-        document.getElementById('loginError').classList.add('hidden');
-        this.reset();
-        closeModal('loginModal');
-
-        // Sembunyikan seluruh elemen Portal Umum
-        document.getElementById('btnAdminLogin').classList.add('hidden');
-        document.getElementById('desktopPublicNav').classList.add('hidden');
-        document.getElementById('mobileBottomNav').classList.add('hidden');
-        document.getElementById('publicHeroBanner').classList.add('hidden');
-        document.querySelectorAll('.public-menu-view').forEach(el => el.classList.add('hidden'));
-
-        // Tampilkan Workspace Eksklusif Admin
-        document.getElementById('adminControls').classList.remove('hidden');
-        document.getElementById('adminControls').classList.add('flex');
-        document.getElementById('adminHeaderBadge').classList.remove('hidden');
-        document.getElementById('adminSection').classList.remove('hidden');
-
-        switchAdminTab('dashboard');
+    // 11. MODUL KEAMANAN OTENTIKASI ADMIN (CLOSURE SCOPE + PBKDF2-SHA512 + LOCKOUT + AUTO-LOGOUT)
+    function togglePassVisibility() {
+      const inp = document.getElementById('adminPass');
+      const icon = document.getElementById('eyePassIcon');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash';
       } else {
-        document.getElementById('loginError').classList.remove('hidden');
+        inp.type = 'password';
+        icon.className = 'fa-regular fa-eye';
       }
-    });
-
-    function logoutAdmin() {
-      // Kembalikan elemen Portal Umum
-      document.getElementById('btnAdminLogin').classList.remove('hidden');
-      document.getElementById('desktopPublicNav').classList.remove('hidden');
-      document.getElementById('mobileBottomNav').classList.remove('hidden');
-      document.getElementById('publicHeroBanner').classList.remove('hidden');
-
-      // Sembunyikan Workspace Admin
-      document.getElementById('adminControls').classList.add('hidden');
-      document.getElementById('adminControls').classList.remove('flex');
-      document.getElementById('adminHeaderBadge').classList.add('hidden');
-      document.getElementById('adminSection').classList.add('hidden');
-
-      switchPublicMenu('direktori');
     }
 
+    (() => {
+      // Kredensial terenkripsi PBKDF2-SHA512 (100.000 iterasi) terisolasi dalam private closure (tidak dapat diakses lewat window/console)
+      const _s = new Uint8Array([106, 115, 105, 116, 45, 108, 97, 109, 112, 117, 110, 103, 45, 118, 52, 45, 115, 101, 99, 117, 114, 101]);
+      const _k = [
+        "12e0e1399e9f9d6c1eb388592b6661dc6836f977c258e95b593c98d7789d4502",
+        "198002850d2360c13e02c88cc6121401c729699f98b34389828f049302f09480"
+      ].join("");
+
+      const LOCK_STORAGE = "_jsit_sec_lock";
+      let sessionTimer = null;
+
+      async function deriveKeyHex(u, p) {
+        const enc = new TextEncoder();
+        const raw = enc.encode(`${u.toLowerCase()}::${p}::JSIT_LAMPUNG`);
+        const baseKey = await crypto.subtle.importKey("raw", raw, "PBKDF2", false, ["deriveBits"]);
+        const bits = await crypto.subtle.deriveBits(
+          { name: "PBKDF2", salt: _s, iterations: 100000, hash: "SHA-512" },
+          baseKey,
+          512
+        );
+        return Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function timingSafeEqual(a, b) {
+        if (a.length !== b.length) return false;
+        let diff = 0;
+        for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+        return diff === 0;
+      }
+
+      function getLockState() {
+        try {
+          return JSON.parse(localStorage.getItem(LOCK_STORAGE)) || { fails: 0, until: 0 };
+        } catch { return { fails: 0, until: 0 }; }
+      }
+
+      function setLockState(state) {
+        localStorage.setItem(LOCK_STORAGE, JSON.stringify(state));
+      }
+
+      function resetSessionTimeout() {
+        if (sessionTimer) clearTimeout(sessionTimer);
+        if (!document.getElementById('adminSection').classList.contains('hidden')) {
+          sessionTimer = setTimeout(() => {
+            window.logoutAdmin();
+            alert("Demi keamanan, sesi Administrator dikunci otomatis setelah 30 menit tanpa aktivitas.");
+          }, 30 * 60 * 1000);
+        }
+      }
+
+      ['click', 'keydown', 'scroll'].forEach(evt => document.addEventListener(evt, resetSessionTimeout, { passive: true }));
+
+      document.getElementById('formLogin').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const errBox = document.getElementById('loginError');
+        const btn = document.getElementById('btnSubmitLogin');
+        const state = getLockState();
+
+        if (Date.now() < state.until) {
+          const sisaDetik = Math.ceil((state.until - Date.now()) / 1000);
+          errBox.textContent = `Akses dikunci sementara karena 3x gagal. Coba lagi dalam ${sisaDetik} detik.`;
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const uInput = document.getElementById('adminUser');
+        const pInput = document.getElementById('adminPass');
+        const u = uInput.value.trim();
+        const p = pInput.value.trim();
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Memverifikasi...';
+
+        // Jeda anti-timing attack (400ms)
+        await new Promise(r => setTimeout(r, 400));
+
+        const derived = await deriveKeyHex(u, p);
+        const isValid = timingSafeEqual(derived, _k);
+
+        // Hapus nilai input dari memori DOM secepat mungkin
+        uInput.value = "";
+        pInput.value = "";
+
+        btn.disabled = false;
+        btn.textContent = "Verifikasi & Masuk";
+
+        if (isValid) {
+          setLockState({ fails: 0, until: 0 });
+          errBox.classList.add('hidden');
+          closeModal('loginModal');
+
+          document.getElementById('btnAdminLogin').classList.add('hidden');
+          document.getElementById('desktopPublicNav').classList.add('hidden');
+          document.getElementById('mobileBottomNav').classList.add('hidden');
+          document.getElementById('publicHeroBanner').classList.add('hidden');
+          document.querySelectorAll('.public-menu-view').forEach(el => el.classList.add('hidden'));
+
+          document.getElementById('adminControls').classList.remove('hidden');
+          document.getElementById('adminControls').classList.add('flex');
+          document.getElementById('adminHeaderBadge').classList.remove('hidden');
+          document.getElementById('adminSection').classList.remove('hidden');
+
+          resetSessionTimeout();
+          switchAdminTab('dashboard');
+        } else {
+          const newFails = (state.fails || 0) + 1;
+          if (newFails >= 3) {
+            setLockState({ fails: newFails, until: Date.now() + (5 * 60 * 1000) });
+            errBox.textContent = "Terlalu banyak percobaan gagal! Akses dikunci selama 5 menit.";
+          } else {
+            setLockState({ fails: newFails, until: 0 });
+            errBox.textContent = `ID atau Kata Sandi salah! Sisa percobaan: ${3 - newFails}x.`;
+          }
+          errBox.classList.remove('hidden');
+        }
+      });
+
+      window.logoutAdmin = function() {
+        if (sessionTimer) clearTimeout(sessionTimer);
+        document.getElementById('btnAdminLogin').classList.remove('hidden');
+        document.getElementById('desktopPublicNav').classList.remove('hidden');
+        document.getElementById('mobileBottomNav').classList.remove('hidden');
+        document.getElementById('publicHeroBanner').classList.remove('hidden');
+
+        document.getElementById('adminControls').classList.add('hidden');
+        document.getElementById('adminControls').classList.remove('flex');
+        document.getElementById('adminHeaderBadge').classList.add('hidden');
+        document.getElementById('adminSection').classList.add('hidden');
+
+        switchPublicMenu('direktori');
+      };
+    })();
+
+    // 12. NAVIGASI TAB & FITUR EKSKLUSIF ADMIN
     function switchAdminTab(tab) {
       const tabs = {
         dashboard: { btn: 'tabBtnDashboard', view: 'adminDashboardTab' },
+        matriks: { btn: 'tabBtnMatriks', view: 'adminMatriksTab' },
         audit: { btn: 'tabBtnAudit', view: 'adminAuditTab' },
+        broadcast: { btn: 'tabBtnBroadcast', view: 'adminBroadcastTab' },
         dapo: { btn: 'tabBtnDapo', view: 'adminDapoTab' }
       };
 
@@ -1807,20 +1968,21 @@
         const btnEl = document.getElementById(tabs[key].btn);
         const viewEl = document.getElementById(tabs[key].view);
         if (key === tab) {
-          btnEl.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-jsit-600 text-white shadow-sm transition flex items-center justify-center gap-2';
+          btnEl.className = 'px-3 py-2.5 rounded-xl text-xs font-bold bg-jsit-600 text-white shadow-sm transition flex items-center justify-center gap-1.5';
           viewEl.classList.remove('hidden');
         } else {
-          btnEl.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center gap-2';
+          btnEl.className = 'px-3 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center gap-1.5';
           viewEl.classList.add('hidden');
         }
       });
 
       if (tab === 'dashboard') renderAdminDashboard();
+      if (tab === 'matriks') renderMatriksAndBlankSpot();
       if (tab === 'audit') renderAuditData();
+      if (tab === 'broadcast') generateWABroadcast();
       if (tab === 'dapo') filterDapoData();
     }
 
-    // 12. DASHBOARD EKSEKUTIF & AUDIT KELENGKAPAN DATA ADMIN
     function renderAdminDashboard() {
       const total = allData.length;
       let tk = 0, sd = 0, smp = 0, sma = 0;
@@ -1892,6 +2054,107 @@
       });
     }
 
+    // FITUR BARU ADMIN: MATRIKS JENJANG & DETEKSI BLANK-SPOT
+    function renderMatriksAndBlankSpot() {
+      const matriks = {};
+      const existingKecSet = new Set();
+
+      allData.forEach(item => {
+        const kab = (item.kabupaten || 'Lainnya').trim();
+        const kec = (item.kecamatan || '').trim().toLowerCase();
+        if (kec) existingKecSet.add(kec);
+
+        if (!matriks[kab]) matriks[kab] = { TK: 0, SD: 0, SMP: 0, SMA: 0, total: 0 };
+        const cat = detectJenjangCategory(item);
+        if (matriks[kab][cat] !== undefined) matriks[kab][cat]++;
+        else matriks[kab].SD++;
+        matriks[kab].total++;
+      });
+
+      const tbody = document.getElementById('matriksJenjangBody');
+      tbody.innerHTML = Object.keys(matriks).sort().map(kab => {
+        const m = matriks[kab];
+        let saran = '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">Jenjang Lengkap (TK–SMA)</span>';
+        if (m.SMA === 0 && m.SMP > 0) saran = '<span class="text-purple-600 dark:text-purple-400 font-semibold">Potensi Pendirian SMAIT</span>';
+        else if (m.SMP === 0 && m.SD > 0) saran = '<span class="text-cyan-600 dark:text-cyan-400 font-semibold">Potensi Pendirian SMPIT</span>';
+        else if (m.SD === 0) saran = '<span class="text-amber-600 dark:text-amber-400 font-semibold">Perlu Penguatan SDIT</span>';
+
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+            <td class="py-2.5 px-4 font-bold">${kab}</td>
+            <td class="py-2.5 px-3 text-center font-semibold">${m.TK}</td>
+            <td class="py-2.5 px-3 text-center font-semibold">${m.SD}</td>
+            <td class="py-2.5 px-3 text-center font-semibold">${m.SMP}</td>
+            <td class="py-2.5 px-3 text-center font-semibold">${m.SMA}</td>
+            <td class="py-2.5 px-3 text-center font-extrabold text-jsit-600 dark:text-blue-400">${m.total}</td>
+            <td class="py-2.5 px-4">${saran}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Deteksi Kecamatan Blank-Spot dari daftar titik koordinat Lampung
+      const blankSpots = KOORDINAT_WILAYAH_LAMPUNG.filter(w => !existingKecSet.has(w.kec.toLowerCase()));
+      document.getElementById('blankSpotCount').textContent = `${blankSpots.length} Kecamatan Terdeteksi`;
+
+      const bsGrid = document.getElementById('blankSpotGrid');
+      if (blankSpots.length === 0) {
+        bsGrid.innerHTML = '<p class="text-xs text-emerald-600 font-bold col-span-full">Alhamdulillah, seluruh kecamatan utama telah memiliki anggota SIT!</p>';
+      } else {
+        bsGrid.innerHTML = blankSpots.map(b => `
+          <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-amber-200/70 dark:border-slate-700 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-xs text-slate-800 dark:text-slate-100">Kec. ${b.kec}</div>
+              <div class="text-[11px] text-slate-400">${b.kab}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 text-[10px] font-bold">0 SIT</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // FITUR BARU ADMIN: GENERATOR BROADCAST WHATSAPP
+    function generateWABroadcast() {
+      const tpl = document.getElementById('waTemplateType').value;
+      const targetKab = document.getElementById('waTargetKab').value;
+      const subset = targetKab === 'ALL' ? allData : allData.filter(d => (d.kabupaten || '').trim() === targetKab);
+
+      let tk = 0, sd = 0, smp = 0, sma = 0, noWeb = 0;
+      subset.forEach(item => {
+        const cat = detectJenjangCategory(item);
+        if (cat === 'TK') tk++; else if (cat === 'SD') sd++; else if (cat === 'SMP') smp++; else if (cat === 'SMA') sma++; else sd++;
+        if (!item.website || item.website === '-' || item.website.trim() === '') noWeb++;
+      });
+
+      const wilayahLabel = targetKab === 'ALL' ? 'Provinsi Lampung' : `Kabupaten/Kota ${targetKab}`;
+      const portalUrl = targetKab === 'ALL' ? window.location.origin + window.location.pathname : `${window.location.origin}${window.location.pathname}?kab=${encodeURIComponent(targetKab)}`;
+      let msg = "";
+
+      if (tpl === 'REKAP_WILAYAH') {
+        msg = `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nYth. Pengurus Daerah & Kepala Sekolah SIT se-${wilayahLabel},\nBerikut kami sampaikan pembaruan rekapitulasi DapoSIT *JSIT Wilayah Lampung*:\n\n📊 *Total Satuan Pendidikan:* ${subset.length} Sekolah\n• TKIT / PAUDIT: ${tk}\n• SDIT / MI: ${sd}\n• SMPIT / MTs: ${smp}\n• SMAIT / MA: ${sma}\n\nSilakan cek kelengkapan data sekolah masing-masing melalui tautan resmi:\n${portalUrl}\n\nJazakumullahu khairan katsiran.\n*Admin Data JSIT Wilayah Lampung*`;
+      } else if (tpl === 'HIMBAUAN_DATA') {
+        msg = `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nYth. Kepala Sekolah & Operator SIT se-${wilayahLabel},\nBerdasarkan hasil audit database digital JSIT Wilayah Lampung, masih terdapat *${noWeb} sekolah* di ${wilayahLabel} yang belum melengkapi tautan *Website Resmi* pada direktori publik.\n\nMohon berkenan memeriksa profil sekolah Anda di:\n${portalUrl}\nLalu klik tombol *Detail → Ajukan Koreksi* apabila ada pembaruan alamat website atau media sosial.\n\nTerima kasih atas sinerginya.\n*Bidang Humas & IT JSIT Wilayah Lampung*`;
+      } else {
+        msg = `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nAyah/Bunda sedang mencari Sekolah Islam Terpadu (SIT) terbaik di *${wilayahLabel}*?\nKini direktori resmi sekolah-sekolah anggota JSIT Wilayah Lampung dapat diakses dengan mudah melalui Portal Data SIT:\n\n🔗 ${portalUrl}\n\nDapatkan informasi jenjang pendidikan, wilayah kecamatan terdekat, hingga tautan profil resmi sekolah.\n*JSIT Indonesia Wilayah Lampung*`;
+      }
+
+      document.getElementById('waPreviewText').value = msg;
+    }
+
+    function copyWABroadcast() {
+      const text = document.getElementById('waPreviewText').value;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btnCopyWA');
+        btn.innerHTML = '<i class="fa-solid fa-check text-emerald-500"></i> Tersalin!';
+        setTimeout(() => { btn.innerHTML = '<i class="fa-regular fa-copy"></i> Salin Teks Pesan'; }, 2000);
+      });
+    }
+
+    function sendDirectWA() {
+      const text = document.getElementById('waPreviewText').value;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // AUDIT DATA ADMIN
     function renderAuditData() {
       const total = allData.length;
       let hasNo = 0, hasWeb = 0, hasSosmed = 0;
