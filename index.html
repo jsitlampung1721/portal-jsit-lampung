@@ -202,12 +202,19 @@
           </p>
         </div>
 
+        <!-- Hero Stat Cards dengan Ikon -->
         <div class="grid grid-cols-2 gap-3 w-full md:w-auto shrink-0">
-          <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-center min-w-[125px]">
+          <div class="relative overflow-hidden bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-center min-w-[135px]">
+            <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center mx-auto mb-2 text-base text-white shadow-sm">
+              <i class="fa-solid fa-school"></i>
+            </div>
             <div class="text-2xl sm:text-3xl font-extrabold" id="heroTotalSekolah">-</div>
             <div class="text-xs text-blue-100 font-medium mt-0.5">Total Sekolah</div>
           </div>
-          <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-center min-w-[125px]">
+          <div class="relative overflow-hidden bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-center min-w-[135px]">
+            <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center mx-auto mb-2 text-base text-white shadow-sm">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
             <div class="text-2xl sm:text-3xl font-extrabold" id="heroTotalKab">-</div>
             <div class="text-xs text-blue-100 font-medium mt-0.5">Kabupaten/Kota</div>
           </div>
@@ -367,22 +374,43 @@
         <h2 class="font-extrabold text-lg sm:text-xl text-jsit-600 dark:text-blue-400 mb-1">Sebaran Jaringan SIT se-Lampung</h2>
         <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Data statistik publik satuan pendidikan yang tergabung dalam JSIT Indonesia Wilayah Lampung.</p>
 
+        <!-- Stat Cards Jenjang Publik dengan Ikon -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50">
-            <span class="text-xs font-bold text-amber-700 dark:text-amber-400 block">TKIT / PAUDIT</span>
-            <span id="pubStatTK" class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-300 mt-1 block">0</span>
+          <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold text-amber-700 dark:text-amber-400 block">TKIT / PAUDIT</span>
+              <span id="pubStatTK" class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-300 mt-1 block">0</span>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-shapes"></i>
+            </div>
           </div>
-          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50">
-            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 block">SDIT / MI</span>
-            <span id="pubStatSD" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-300 mt-1 block">0</span>
+          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 block">SDIT / MI</span>
+              <span id="pubStatSD" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-300 mt-1 block">0</span>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-book-open-reader"></i>
+            </div>
           </div>
-          <div class="p-4 rounded-2xl bg-cyan-50/70 dark:bg-cyan-950/30 border border-cyan-200/70 dark:border-cyan-900/50">
-            <span class="text-xs font-bold text-cyan-700 dark:text-cyan-400 block">SMPIT / MTs</span>
-            <span id="pubStatSMP" class="text-2xl sm:text-3xl font-extrabold text-cyan-600 dark:text-cyan-300 mt-1 block">0</span>
+          <div class="p-4 rounded-2xl bg-cyan-50/70 dark:bg-cyan-950/30 border border-cyan-200/70 dark:border-cyan-900/50 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold text-cyan-700 dark:text-cyan-400 block">SMPIT / MTs</span>
+              <span id="pubStatSMP" class="text-2xl sm:text-3xl font-extrabold text-cyan-600 dark:text-cyan-300 mt-1 block">0</span>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
           </div>
-          <div class="p-4 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200/70 dark:border-purple-900/50">
-            <span class="text-xs font-bold text-purple-700 dark:text-purple-400 block">SMAIT / MA</span>
-            <span id="pubStatSMA" class="text-2xl sm:text-3xl font-extrabold text-purple-600 dark:text-purple-300 mt-1 block">0</span>
+          <div class="p-4 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200/70 dark:border-purple-900/50 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold text-purple-700 dark:text-purple-400 block">SMAIT / MA</span>
+              <span id="pubStatSMA" class="text-2xl sm:text-3xl font-extrabold text-purple-600 dark:text-purple-300 mt-1 block">0</span>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
           </div>
         </div>
 
@@ -499,26 +527,56 @@
 
       <!-- TAB ADMIN 1: RINGKASAN EKSEKUTIF -->
       <div id="adminDashboardTab" class="space-y-6">
+        <!-- Stat Cards Admin dengan Ikon Tematik -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-          <div class="glass-card p-4 rounded-2xl border-l-4 border-jsit-600 shadow-sm">
-            <p class="text-[11px] font-bold uppercase text-slate-400">Total SIT</p>
-            <h3 id="statTotal" class="text-2xl sm:text-3xl font-extrabold text-jsit-600 dark:text-blue-400 mt-1">0</h3>
+          <div class="glass-card p-4 rounded-2xl border-l-4 border-jsit-600 shadow-sm flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase text-slate-400">Total SIT</p>
+              <h3 id="statTotal" class="text-2xl sm:text-3xl font-extrabold text-jsit-600 dark:text-blue-400 mt-1">0</h3>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-jsit-600/10 text-jsit-600 dark:text-blue-400 flex items-center justify-center text-base shrink-0">
+              <i class="fa-solid fa-school"></i>
+            </div>
           </div>
-          <div class="glass-card p-4 rounded-2xl border-l-4 border-amber-500 shadow-sm">
-            <p class="text-[11px] font-bold uppercase text-slate-400">TKIT / PAUDIT</p>
-            <h3 id="statTK" class="text-2xl sm:text-3xl font-extrabold text-amber-500 mt-1">0</h3>
+
+          <div class="glass-card p-4 rounded-2xl border-l-4 border-amber-500 shadow-sm flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase text-slate-400">TKIT / PAUDIT</p>
+              <h3 id="statTK" class="text-2xl sm:text-3xl font-extrabold text-amber-500 mt-1">0</h3>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-base shrink-0">
+              <i class="fa-solid fa-shapes"></i>
+            </div>
           </div>
-          <div class="glass-card p-4 rounded-2xl border-l-4 border-emerald-500 shadow-sm">
-            <p class="text-[11px] font-bold uppercase text-slate-400">SDIT / MI</p>
-            <h3 id="statSD" class="text-2xl sm:text-3xl font-extrabold text-emerald-500 mt-1">0</h3>
+
+          <div class="glass-card p-4 rounded-2xl border-l-4 border-emerald-500 shadow-sm flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase text-slate-400">SDIT / MI</p>
+              <h3 id="statSD" class="text-2xl sm:text-3xl font-extrabold text-emerald-500 mt-1">0</h3>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-base shrink-0">
+              <i class="fa-solid fa-book-open-reader"></i>
+            </div>
           </div>
-          <div class="glass-card p-4 rounded-2xl border-l-4 border-cyan-500 shadow-sm">
-            <p class="text-[11px] font-bold uppercase text-slate-400">SMPIT / MTs</p>
-            <h3 id="statSMP" class="text-2xl sm:text-3xl font-extrabold text-cyan-500 mt-1">0</h3>
+
+          <div class="glass-card p-4 rounded-2xl border-l-4 border-cyan-500 shadow-sm flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase text-slate-400">SMPIT / MTs</p>
+              <h3 id="statSMP" class="text-2xl sm:text-3xl font-extrabold text-cyan-500 mt-1">0</h3>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-base shrink-0">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
           </div>
-          <div class="col-span-2 sm:col-span-1 glass-card p-4 rounded-2xl border-l-4 border-purple-500 shadow-sm">
-            <p class="text-[11px] font-bold uppercase text-slate-400">SMAIT / MA</p>
-            <h3 id="statSMA" class="text-2xl sm:text-3xl font-extrabold text-purple-500 mt-1">0</h3>
+
+          <div class="col-span-2 sm:col-span-1 glass-card p-4 rounded-2xl border-l-4 border-purple-500 shadow-sm flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase text-slate-400">SMAIT / MA</p>
+              <h3 id="statSMA" class="text-2xl sm:text-3xl font-extrabold text-purple-500 mt-1">0</h3>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-base shrink-0">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
           </div>
         </div>
 
@@ -544,13 +602,16 @@
         </div>
       </div>
 
-      <!-- TAB ADMIN 2: MATRIKS PIPELINE JENJANG & DETEKSI BLANK-SPOT WILAYAH (BARU) -->
+      <!-- TAB ADMIN 2: MATRIKS PIPELINE JENJANG & DETEKSI BLANK-SPOT WILAYAH -->
       <div id="adminMatriksTab" class="hidden space-y-6">
-        <div class="glass-card p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+        <div class="glass-card p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
           <div>
             <h3 class="font-extrabold text-base text-slate-800 dark:text-slate-100">Matriks Pipeline Jenjang Pendidikan per Kabupaten/Kota</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">Memantau kesinambungan jenjang siswa (TKIT → SDIT → SMPIT → SMAIT) di setiap daerah untuk pemetaan pengembangan satuan pendidikan baru.</p>
           </div>
+
+          <!-- Pagination Top Bar: Tabel Matriks -->
+          <div id="matriksTopPagination" class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs"></div>
 
           <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
             <table class="w-full text-left border-collapse text-xs">
@@ -596,7 +657,7 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
               <div class="flex justify-between text-xs font-bold mb-1.5">
-                <span>Nomor Keanggotaan Terisi</span>
+                <span><i class="fa-solid fa-id-card text-jsit-600 dark:text-blue-400 mr-1.5"></i>Nomor Keanggotaan Terisi</span>
                 <span id="healthNoPct" class="text-jsit-600 dark:text-blue-400">0%</span>
               </div>
               <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-1.5">
@@ -607,7 +668,7 @@
 
             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
               <div class="flex justify-between text-xs font-bold mb-1.5">
-                <span>Memiliki Website Aktif</span>
+                <span><i class="fa-solid fa-globe text-emerald-600 dark:text-emerald-400 mr-1.5"></i>Memiliki Website Aktif</span>
                 <span id="healthWebPct" class="text-emerald-600 dark:text-emerald-400">0%</span>
               </div>
               <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-1.5">
@@ -618,7 +679,7 @@
 
             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
               <div class="flex justify-between text-xs font-bold mb-1.5">
-                <span>Memiliki Sosial Media</span>
+                <span><i class="fa-solid fa-hashtag text-pink-600 dark:text-pink-400 mr-1.5"></i>Memiliki Sosial Media</span>
                 <span id="healthSosmedPct" class="text-pink-600 dark:text-pink-400">0%</span>
               </div>
               <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-1.5">
@@ -628,22 +689,27 @@
             </div>
           </div>
 
-          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <h4 class="font-bold text-sm text-rose-600 dark:text-rose-400">
                 <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Daftar Sekolah dengan Data Belum Lengkap (<span id="incompleteCount">0</span>)
               </h4>
-              <select id="auditFilterType" onchange="renderIncompleteSchools()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold border border-slate-200 dark:border-slate-700">
+              <select id="auditFilterType" onchange="onAuditFilterChange()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold border border-slate-200 dark:border-slate-700">
                 <option value="ALL">Semua Kekurangan Data</option>
                 <option value="NO_ID">Belum Ada No. Keanggotaan</option>
                 <option value="NO_WEB">Belum Ada Website</option>
                 <option value="NO_SOSMED">Belum Ada Sosial Media</option>
               </select>
             </div>
-            <div class="overflow-x-auto max-h-80 rounded-xl border border-slate-200 dark:border-slate-800">
+
+            <!-- Pagination Top Bar: Tabel Audit Data -->
+            <div id="auditTopPagination" class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs"></div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
               <table class="w-full text-left border-collapse text-xs">
-                <thead class="bg-slate-100 dark:bg-slate-800 sticky top-0">
+                <thead class="bg-slate-100 dark:bg-slate-800">
                   <tr>
+                    <th class="py-2.5 px-3 w-10">No</th>
                     <th class="py-2.5 px-3">Nama Sekolah</th>
                     <th class="py-2.5 px-3">Kabupaten/Kota</th>
                     <th class="py-2.5 px-3">Status Kelengkapan</th>
@@ -656,7 +722,7 @@
         </div>
       </div>
 
-      <!-- TAB ADMIN 4: GENERATOR BROADCAST WHATSAPP PEMBINAAN (BARU) -->
+      <!-- TAB ADMIN 4: GENERATOR BROADCAST WHATSAPP PEMBINAAN -->
       <div id="adminBroadcastTab" class="hidden space-y-6">
         <div class="glass-card p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-5 space-y-4">
@@ -711,13 +777,13 @@
             </div>
             <div>
               <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Kecamatan</label>
-              <select id="dapoKecamatan" onchange="filterDapoData()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500">
+              <select id="dapoKecamatan" onchange="onDapoFilterChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500">
                 <option value="ALL">Semua Kecamatan</option>
               </select>
             </div>
             <div>
               <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Jenjang</label>
-              <select id="dapoJenjang" onchange="filterDapoData()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500">
+              <select id="dapoJenjang" onchange="onDapoFilterChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500">
                 <option value="ALL">Semua Jenjang</option>
                 <option value="TK">TKIT / PAUDIT</option>
                 <option value="SD">SDIT / MI</option>
@@ -727,7 +793,7 @@
             </div>
             <div>
               <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Cari Cepat</label>
-              <input type="text" id="dapoSearch" oninput="filterDapoData()" placeholder="Nama / No Anggota..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500">
+              <input type="text" id="dapoSearch" oninput="onDapoFilterChange()" placeholder="Nama / No Anggota..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-jsit-500">
             </div>
           </div>
 
@@ -748,6 +814,9 @@
         </div>
 
         <div id="printableArea" class="glass-card rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+          <!-- Pagination Top Bar: Tabel DapoSIT (Disembunyikan saat Print) -->
+          <div id="dapoTopPagination" class="no-print flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-50/90 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-slate-700 text-xs"></div>
+
           <div class="hidden print:block p-6 border-b-2 border-black">
             <div class="flex items-center justify-between">
               <img src="https://lh3.googleusercontent.com/d/1F7e5q5JbS2RkKS5Wdn2jJLq0qTeUITPv" alt="Logo" class="h-14">
@@ -1047,6 +1116,86 @@
     let chartInstance = null;
     let hasSearchedPublic = false;
     let deferredPrompt = null;
+
+    // STATE PAGINATION ADMIN (UNTUK SETIAP TABEL DI HALAMAN ADMIN)
+    const adminPaginationState = {
+      matriks: { page: 1, perPage: 10 },
+      audit: { page: 1, perPage: 10 },
+      dapo: { page: 1, perPage: 15 }
+    };
+
+    // HELPER RENDER TOP PAGINATION BAR ADMIN
+    function renderAdminTopPagination(key, totalItems) {
+      const container = document.getElementById(`${key}TopPagination`);
+      if (!container) return;
+
+      const state = adminPaginationState[key];
+      const perPage = state.perPage;
+      const totalPages = perPage === 'ALL' ? 1 : Math.max(1, Math.ceil(totalItems / perPage));
+      if (state.page > totalPages) state.page = totalPages;
+
+      const startIdx = perPage === 'ALL' ? 0 : (state.page - 1) * perPage;
+      const endIdx = perPage === 'ALL' ? totalItems : Math.min(totalItems, startIdx + perPage);
+
+      const infoText = totalItems === 0 
+        ? 'Menampilkan 0 data' 
+        : `Menampilkan <strong>${startIdx + 1}–${endIdx}</strong> dari <strong>${totalItems}</strong> data`;
+
+      let pageBtns = '';
+      if (totalPages > 1) {
+        pageBtns += `<button onclick="setAdminPage('${key}', ${state.page - 1})" ${state.page === 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i class="fa-solid fa-chevron-left text-[10px]"></i></button>`;
+        
+        let startP = Math.max(1, state.page - 2);
+        let endP = Math.min(totalPages, startP + 4);
+        if (endP - startP < 4) startP = Math.max(1, endP - 4);
+
+        for (let p = startP; p <= endP; p++) {
+          const active = p === state.page 
+            ? 'bg-jsit-600 text-white border-jsit-600' 
+            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800';
+          pageBtns += `<button onclick="setAdminPage('${key}', ${p})" class="w-7 h-7 rounded-lg font-bold border ${active} transition">${p}</button>`;
+        }
+
+        pageBtns += `<button onclick="setAdminPage('${key}', ${state.page + 1})" ${state.page === totalPages ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i class="fa-solid fa-chevron-right text-[10px]"></i></button>`;
+      }
+
+      container.innerHTML = `
+        <div class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+          <span>Tampilkan:</span>
+          <select onchange="setAdminPerPage('${key}', this.value)" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-xs focus:outline-none focus:ring-1 focus:ring-jsit-500">
+            <option value="10" ${perPage === 10 ? 'selected' : ''}>10</option>
+            <option value="15" ${perPage === 15 ? 'selected' : ''}>15</option>
+            <option value="25" ${perPage === 25 ? 'selected' : ''}>25</option>
+            <option value="50" ${perPage === 50 ? 'selected' : ''}>50</option>
+            <option value="ALL" ${perPage === 'ALL' ? 'selected' : ''}>Semua</option>
+          </select>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span>${infoText}</span>
+        </div>
+        <div class="flex items-center gap-1 ml-auto">
+          ${pageBtns}
+        </div>
+      `;
+
+      return { startIdx, endIdx };
+    }
+
+    function setAdminPerPage(key, val) {
+      adminPaginationState[key].perPage = val === 'ALL' ? 'ALL' : parseInt(val, 10);
+      adminPaginationState[key].page = 1;
+      refreshAdminTableView(key);
+    }
+
+    function setAdminPage(key, page) {
+      adminPaginationState[key].page = page;
+      refreshAdminTableView(key);
+    }
+
+    function refreshAdminTableView(key) {
+      if (key === 'matriks') renderMatriksAndBlankSpot();
+      if (key === 'audit') renderIncompleteSchools();
+      if (key === 'dapo') filterDapoData();
+    }
 
     // 0. PWA SETUP
     function setupPWA() {
@@ -1822,12 +1971,11 @@
     }
 
     (() => {
-      // Kredensial terenkripsi PBKDF2-SHA512 (100.000 iterasi) terisolasi dalam private closure (tidak dapat diakses lewat window/console)
       const _s = new Uint8Array([106, 115, 105, 116, 45, 108, 97, 109, 112, 117, 110, 103, 45, 118, 52, 45, 115, 101, 99, 117, 114, 101]);
       const _k = [
-  "b49daa5e7808faa261870143842f3659177abc49fbe7337c3793e08ed23a9aa6",
-  "befbed1dd610798b5bf552b025ec9ee0036ca507641d04b8d13c022c6f97ff46"
-].join("");
+        "b49daa5e7808faa261870143842f3659177abc49fbe7337c3793e08ed23a9aa6",
+        "befbed1dd610798b5bf552b025ec9ee0036ca507641d04b8d13c022c6f97ff46"
+      ].join("");
 
       const LOCK_STORAGE = "_jsit_sec_lock";
       let sessionTimer = null;
@@ -1894,13 +2042,11 @@
         btn.disabled = true;
         btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Memverifikasi...';
 
-        // Jeda anti-timing attack (400ms)
         await new Promise(r => setTimeout(r, 400));
 
         const derived = await deriveKeyHex(u, p);
         const isValid = timingSafeEqual(derived, _k);
 
-        // Hapus nilai input dari memori DOM secepat mungkin
         uInput.value = "";
         pInput.value = "";
 
@@ -2054,7 +2200,7 @@
       });
     }
 
-    // FITUR BARU ADMIN: MATRIKS JENJANG & DETEKSI BLANK-SPOT
+    // FITUR ADMIN: MATRIKS JENJANG (DENGAN PAGINATION ATAS) & DETEKSI BLANK-SPOT
     function renderMatriksAndBlankSpot() {
       const matriks = {};
       const existingKecSet = new Set();
@@ -2071,8 +2217,12 @@
         matriks[kab].total++;
       });
 
+      const sortedKabs = Object.keys(matriks).sort();
+      const { startIdx, endIdx } = renderAdminTopPagination('matriks', sortedKabs.length);
+      const visibleKabs = sortedKabs.slice(startIdx, endIdx);
+
       const tbody = document.getElementById('matriksJenjangBody');
-      tbody.innerHTML = Object.keys(matriks).sort().map(kab => {
+      tbody.innerHTML = visibleKabs.map(kab => {
         const m = matriks[kab];
         let saran = '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">Jenjang Lengkap (TK–SMA)</span>';
         if (m.SMA === 0 && m.SMP > 0) saran = '<span class="text-purple-600 dark:text-purple-400 font-semibold">Potensi Pendirian SMAIT</span>';
@@ -2092,7 +2242,6 @@
         `;
       }).join('');
 
-      // Deteksi Kecamatan Blank-Spot dari daftar titik koordinat Lampung
       const blankSpots = KOORDINAT_WILAYAH_LAMPUNG.filter(w => !existingKecSet.has(w.kec.toLowerCase()));
       document.getElementById('blankSpotCount').textContent = `${blankSpots.length} Kecamatan Terdeteksi`;
 
@@ -2112,7 +2261,7 @@
       }
     }
 
-    // FITUR BARU ADMIN: GENERATOR BROADCAST WHATSAPP
+    // FITUR ADMIN: GENERATOR BROADCAST WHATSAPP
     function generateWABroadcast() {
       const tpl = document.getElementById('waTemplateType').value;
       const targetKab = document.getElementById('waTargetKab').value;
@@ -2154,7 +2303,7 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
 
-    // AUDIT DATA ADMIN
+    // AUDIT DATA ADMIN (DENGAN PAGINATION ATAS)
     function renderAuditData() {
       const total = allData.length;
       let hasNo = 0, hasWeb = 0, hasSosmed = 0;
@@ -2184,6 +2333,11 @@
       renderIncompleteSchools();
     }
 
+    function onAuditFilterChange() {
+      adminPaginationState.audit.page = 1;
+      renderIncompleteSchools();
+    }
+
     function renderIncompleteSchools() {
       const type = document.getElementById('auditFilterType').value;
       const list = allData.filter(item => {
@@ -2197,14 +2351,16 @@
       });
 
       document.getElementById('incompleteCount').textContent = list.length;
+      const { startIdx, endIdx } = renderAdminTopPagination('audit', list.length);
+      const pageList = list.slice(startIdx, endIdx);
+
       const tbody = document.getElementById('incompleteTableBody');
-      
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-slate-400">Semua data pada kategori ini sudah lengkap!</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400">Semua data pada kategori ini sudah lengkap!</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = list.map(item => {
+      tbody.innerHTML = pageList.map((item, idx) => {
         const tags = [];
         if (!item.noKeanggotaan || item.noKeanggotaan === '-') tags.push('<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 font-semibold">No. Anggota Kosong</span>');
         if (!item.website || item.website === '-') tags.push('<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 font-semibold">Website Kosong</span>');
@@ -2212,6 +2368,7 @@
 
         return `
           <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+            <td class="py-2.5 px-3 text-slate-400">${startIdx + idx + 1}</td>
             <td class="py-2.5 px-3 font-bold">${item.namaSekolah || '-'}</td>
             <td class="py-2.5 px-3 text-slate-500">${item.kabupaten || '-'} (Kec. ${item.kecamatan || '-'})</td>
             <td class="py-2.5 px-3 flex flex-wrap gap-1">${tags.join('')}</td>
@@ -2223,12 +2380,19 @@
     function openDapoForKab(kab) {
       document.getElementById('dapoKabupaten').value = kab;
       updateKecamatanOptions('dapoKabupaten', 'dapoKecamatan');
+      adminPaginationState.dapo.page = 1;
       switchAdminTab('dapo');
     }
 
-    // 13. DAPOSIT WILAYAH, EXPORT CSV & CETAK RESMI PDF
+    // 13. DAPOSIT WILAYAH (DENGAN PAGINATION ATAS), EXPORT CSV & CETAK RESMI PDF
     function onDapoKabChange() {
       updateKecamatanOptions('dapoKabupaten', 'dapoKecamatan');
+      adminPaginationState.dapo.page = 1;
+      filterDapoData();
+    }
+
+    function onDapoFilterChange() {
+      adminPaginationState.dapo.page = 1;
       filterDapoData();
     }
 
@@ -2250,15 +2414,18 @@
       document.getElementById('printSubtitle').textContent = 
         `Wilayah: ${kab === 'ALL' ? 'Seluruh Provinsi Lampung' : kab} | Kecamatan: ${kec === 'ALL' ? 'Semua' : kec} | Jumlah: ${filteredDapoData.length} Satuan Pendidikan`;
 
+      const { startIdx, endIdx } = renderAdminTopPagination('dapo', filteredDapoData.length);
+      const visibleDapo = filteredDapoData.slice(startIdx, endIdx);
+
       const tbody = document.getElementById('dapoTableBody');
       if (filteredDapoData.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">Tidak ada data sekolah untuk filter ini.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filteredDapoData.map((item, idx) => `
+      tbody.innerHTML = visibleDapo.map((item, idx) => `
         <tr class="hover:bg-slate-50/90 dark:hover:bg-slate-800/50 transition">
-          <td class="py-3 px-4 text-xs text-slate-400">${idx + 1}</td>
+          <td class="py-3 px-4 text-xs text-slate-400">${startIdx + idx + 1}</td>
           <td class="py-3 px-4 font-mono text-xs">${item.noKeanggotaan || '-'}</td>
           <td class="py-3 px-4 font-bold">${item.namaSekolah || '-'}</td>
           <td class="py-3 px-4 text-xs">${item.kabupaten || '-'}</td>
@@ -2274,11 +2441,30 @@
     }
 
     function printOfficialReport() {
+      // Pastikan saat dicetak ke PDF, semua baris hasil filter ditampilkan penuh (tidak terpotong pagination layar)
+      const tbody = document.getElementById('dapoTableBody');
+      if (filteredDapoData.length > 0) {
+        tbody.innerHTML = filteredDapoData.map((item, idx) => `
+          <tr>
+            <td class="py-2 px-4 text-xs">${idx + 1}</td>
+            <td class="py-2 px-4 font-mono text-xs">${item.noKeanggotaan || '-'}</td>
+            <td class="py-2 px-4 font-bold">${item.namaSekolah || '-'}</td>
+            <td class="py-2 px-4 text-xs">${item.kabupaten || '-'}</td>
+            <td class="py-2 px-4 text-xs">${item.kecamatan || '-'}</td>
+            <td class="py-2 px-4 text-xs">${item.jenjang || '-'}</td>
+            <td class="py-2 px-4 no-print"></td>
+          </tr>
+        `).join('');
+      }
+
       const now = new Date();
       const bulanArr = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
       document.getElementById('printDateOnly').textContent = `${now.getDate()} ${bulanArr[now.getMonth()]} ${now.getFullYear()}`;
       document.getElementById('printTimestamp').textContent = `Timestamp: ${now.toLocaleString('id-ID')} WIB`;
+      
       window.print();
+      // Kembalikan tampilan tabel sesuai halaman pagination setelah dialog print ditutup
+      setTimeout(() => filterDapoData(), 300);
     }
 
     function exportToCSV() {
